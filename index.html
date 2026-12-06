@@ -6,6 +6,8 @@
 <title>OKH Campus — Lycée Omar Al Khayyam</title>
 <meta name="description" content="Filières, calculateurs du Bac, du régional et de la moyenne, et estimateur d'écoles du Lycée Omar Al Khayyam.">
 <meta name="theme-color" content="#16382C">
+<link rel="icon" id="favicon" type="image/webp" href="">
+<link rel="apple-touch-icon" id="appleIcon" href="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;700&family=Reem+Kufi:wght@600;700&display=swap" rel="stylesheet">
@@ -2437,6 +2439,8 @@ function onScroll(){
 function init(){
   const assets = {navLogo:IMG.emblem, footLogo:IMG.logo, campusMapImg:IMG.map, act1:IMG.act1, act2:IMG.act2, act3:IMG.act3, act4:IMG.act4, act5:IMG.act5};
   for(const id in assets){ const e = $('#'+id); e.setAttribute(e.tagName.toLowerCase()==='image'?'href':'src', assets[id]); }
+  const fav = $('#favicon'); if(fav) fav.href = IMG.emblem;
+  const appIcon = $('#appleIcon'); if(appIcon) appIcon.href = IMG.emblem;
   $('#bacBranch').onchange = e=>{ state.bac.branch=e.target.value; state.est.profile=null; renderBac(); renderEst(); save(); };
   $('#myBranch').onchange = e=>{ state.school.branch[scLevel()]=e.target.value; renderSchool(); save(); };
   $('#estProfile').onchange = e=>{ state.est.profile=e.target.value; updateEst(); save(); };
